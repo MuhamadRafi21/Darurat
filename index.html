@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 PERINGATAN DARURAT CINTA 💘</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #fff0f5;
+  overflow-x: hidden;
+  cursor: none;
+  min-height: 100vh;
+}
+
+/* ===== CURSOR ===== */
+#cursor {
+  position: fixed;
+  font-size: 30px;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: font-size 0.1s;
+  filter: drop-shadow(0 2px 6px rgba(255,100,150,0.5));
+}
+
+/* ===== TICKER TAPE ===== */
+.ticker {
+  background: linear-gradient(90deg, #ff4d8d, #ff8c42, #ffda44, #6ddfa8, #6db8ff, #c77dff, #ff4d8d);
+  background-size: 400%;
+  animation: rainbowBg 3s linear infinite;
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(255,77,141,0.4);
+}
+@keyframes rainbowBg { 0%{background-position:0%} 100%{background-position:400%} }
+
+.ticker-inner {
+  display: inline-block;
+  animation: tickerScroll 18s linear infinite;
+  font-size: 1rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  letter-spacing: 2px;
+}
+@keyframes tickerScroll {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
+}
+
+/* ===== MAIN ===== */
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 30px 18px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== ALERT BOX ===== */
+.alert-box {
+  background: white;
+  border: 5px solid #ff4d8d;
+  border-radius: 30px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 8px 8px 0 #ff4d8d, 0 20px 50px rgba(255,77,141,0.2);
+  margin-bottom: 28px;
+  position: relative;
+  animation: shake 4s ease-in-out infinite;
+}
+@keyframes shake {
+  0%,90%,100% { transform: rotate(0deg); }
+  92% { transform: rotate(-2deg); }
+  94% { transform: rotate(2deg); }
+  96% { transform: rotate(-1deg); }
+  98% { transform: rotate(1deg); }
+}
+
+.siren {
+  font-size: 3.5rem;
+  display: inline-block;
+  animation: sirenSpin 0.6s linear infinite;
+}
+@keyframes sirenSpin {
+  0%,100% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(180deg) brightness(1.3); }
+}
+
+.alert-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: #ff4d8d;
+  margin: 8px 0 4px;
+  animation: colorCycle 2s linear infinite;
+}
+@keyframes colorCycle {
+  0% { color: #ff4d8d; }
+  25% { color: #ff8c42; }
+  50% { color: #c77dff; }
+  75% { color: #6db8ff; }
+  100% { color: #ff4d8d; }
+}
+
+.alert-sub { font-size: 0.95rem; color: #999; font-weight: 700; }
+
+/* ===== PHOTO FRAME ===== */
+.photo-area {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.photo-frame {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6bae, #ffb347, #c77dff);
+  padding: 5px;
+  animation: rotateGrad 4s linear infinite;
+  box-shadow: 0 0 0 4px white, 0 0 0 8px #ffb3d1, 0 10px 40px rgba(255,107,157,0.4);
+  position: relative;
+}
+@keyframes rotateGrad {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff0f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  animation: faceWobble 2s ease-in-out infinite;
+}
+@keyframes faceWobble {
+  0%,100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.08) rotate(3deg); }
+}
+
+.crown {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.2rem;
+  animation: crownBounce 1s ease-in-out infinite;
+}
+@keyframes crownBounce {
+  0%,100% { transform: translateX(-50%) translateY(0) rotate(-8deg); }
+  50% { transform: translateX(-50%) translateY(-8px) rotate(8deg); }
+}
+
+/* ===== FACTS ===== */
+.facts-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  color: #d63384;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.fact-item {
+  background: white;
+  border-radius: 20px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 4px 4px 0 #ffd6e7;
+  border: 2px solid #ffb3d1;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #333;
+  transition: transform 0.2s;
+  cursor: default;
+}
+.fact-item:hover {
+  transform: translateX(8px) scale(1.02);
+  box-shadow: 6px 6px 0 #ff6bae;
+}
+
+.fact-num {
+  background: linear-gradient(135deg, #ff6bae, #c77dff);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.fact-emoji { font-size: 1.6rem; flex-shrink: 0; }
+
+/* ===== DRAMA SCALE ===== */
+.drama-box {
+  background: white;
+  border-radius: 28px;
+  padding: 28px 24px;
+  box-shadow: 6px 6px 0 #ffd6e7;
+  border: 2px solid #ffb3d1;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.drama-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  color: #d63384;
+  margin-bottom: 18px;
+}
+
+.scale-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+  margin-bottom: 12px;
+}
+
+.bar {
+  flex: 1;
+  border-radius: 12px 12px 6px 6px;
+  position: relative;
+  animation: barGrow 1.5s ease-out forwards;
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+.bar::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #888;
+  white-space: nowrap;
+}
+
+@keyframes barGrow {
+  to { transform: scaleY(1); }
+}
+.bar:nth-child(1) { height: 40%; background: linear-gradient(#6ddfa8,#3ec47a); animation-delay:0.1s; }
+.bar:nth-child(2) { height: 60%; background: linear-gradient(#6db8ff,#3a8fef); animation-delay:0.2s; }
+.bar:nth-child(3) { height: 50%; background: linear-gradient(#ffda44,#ffaa00); animation-delay:0.3s; }
+.bar:nth-child(4) { height: 80%; background: linear-gradient(#ff8c42,#e05a00); animation-delay:0.4s; }
+.bar:nth-child(5) { height: 100%; background: linear-gradient(#ff4d8d,#c7005d); animation-delay:0.5s; }
+
+.bar-emoji {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.3rem;
+}
+
+/* ===== BIG BUTTON ===== */
+.btn-zone {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.big-btn {
+  background: linear-gradient(135deg, #ff4d8d 0%, #ff8c42 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 20px 50px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #c7005d, 0 12px 30px rgba(255,77,141,0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+.big-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #c7005d, 0 4px 15px rgba(255,77,141,0.3);
+}
+.big-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: btnShine 2.5s ease-in-out infinite;
+}
+@keyframes btnShine {
+  0% { left: -100%; }
+  60%,100% { left: 150%; }
+}
+
+.result-bubble {
+  display: none;
+  margin-top: 20px;
+  background: white;
+  border: 3px solid #ff4d8d;
+  border-radius: 24px;
+  padding: 20px 24px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #d63384;
+  animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.5);
+  box-shadow: 5px 5px 0 #ffb3d1;
+  position: relative;
+}
+.result-bubble::before {
+  content: '▲';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ff4d8d;
+  font-size: 1.2rem;
+}
+@keyframes popIn {
+  from { transform: scale(0.3) rotate(-10deg); opacity:0; }
+  to { transform: scale(1) rotate(0deg); opacity:1; }
+}
+
+/* ===== LOVE RECEIPT ===== */
+.receipt {
+  background: white;
+  border-radius: 4px;
+  padding: 30px 28px;
+  margin-bottom: 28px;
+  font-size: 0.85rem;
+  color: #333;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  position: relative;
+  font-family: 'Courier New', monospace;
+}
+.receipt::before, .receipt::after {
+  content: '';
+  display: block;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, white 0, white 12px, #fff0f5 12px, #fff0f5 24px);
+  margin: 0 -28px;
+}
+.receipt::before { margin-bottom: 20px; }
+.receipt::after { margin-top: 20px; }
+
+.receipt h3 {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+  color: #ff4d8d;
+}
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  border-bottom: 1px dashed #eee;
+  padding-bottom: 7px;
+}
+.receipt-row:last-child { border-bottom: none; }
+.receipt-row span:last-child { font-weight: 900; color: #ff4d8d; }
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 1rem;
+  font-weight: 900;
+  border-top: 3px double #ff4d8d;
+  padding-top: 10px;
+  color: #d63384;
+}
+
+/* ===== FOOTER ===== */
+.love-footer {
+  background: linear-gradient(135deg, #ff4d8d, #c77dff, #6db8ff);
+  border-radius: 30px;
+  padding: 35px 25px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 15px 40px rgba(255,77,141,0.4);
+}
+.love-footer p {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  line-height: 1.7;
+  text-shadow: 1px 2px 6px rgba(0,0,0,0.2);
+}
+.blink-row {
+  font-size: 2rem;
+  margin-top: 12px;
+  letter-spacing: 3px;
+  animation: blink 0.8s step-end infinite;
+}
+@keyframes blink {
+  0%,100%{opacity:1}50%{opacity:0.3}
+}
+
+/* ===== FLOATING PARTICLES ===== */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatParticle linear infinite;
+  font-size: 1.4rem;
+  opacity: 0.18;
+}
+@keyframes floatParticle {
+  0% { transform: translateY(105vh) rotate(0deg); }
+  100% { transform: translateY(-10vh) rotate(720deg); }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor">💖</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">
+    🚨 PERINGATAN DARURAT CINTA 🚨 &nbsp;&nbsp;&nbsp;
+    WANITA TERKECE TERDETEKSI DI AREA INI 💅 &nbsp;&nbsp;&nbsp;
+    TINGKAT KELUCUAN: 9999/10 🌸 &nbsp;&nbsp;&nbsp;
+    HARAP SIAPKAN HATI ANDA ❤️‍🔥 &nbsp;&nbsp;&nbsp;
+    BAHAYA: SENYUMANNYA BIKIN KECANDUAN ⚠️ &nbsp;&nbsp;&nbsp;
+    💖 WANITA TERSAYANG ONLINE 💖 &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- MAIN WRAP -->
+<div class="wrap">
+
+  <!-- Alert -->
+  <div class="alert-box">
+    <div class="siren">🚨</div>
+    <div class="alert-title">SIAGA SATU: KAMU TERLALU KECE!</div>
+    <div class="alert-sub">Sistem gagal menemukan kata yang cukup untuk mendeskripsikanmu</div>
+  </div>
+
+  <!-- Photo frame -->
+  <div class="photo-area">
+    <div class="photo-frame">
+      <div class="photo-inner">🥰</div>
+      <div class="crown">👑</div>
+    </div>
+  </div>
+
+  <!-- Facts -->
+  <div class="facts-title">📋 FAKTA ILMIAH TENTANG KAMU</div>
+  <div class="fact-list">
+    <div class="fact-item">
+      <div class="fact-num">1</div>
+      <div class="fact-emoji">🧪</div>
+      <div>Para ilmuwan menemukan bahwa senyumanmu setara dengan 1.000 cangkir kopi — efeknya bikin semangat sepanjang hari!</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-num">2</div>
+      <div class="fact-emoji">📡</div>
+      <div>NASA menggunakan kecantikanmu sebagai patokan bintang baru — lebih terang dari Matahari!</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-num">3</div>
+      <div class="fact-emoji">🏆</div>
+      <div>Guinness Book of Records sudah kehabisan kategori untuk menampung kehebatanmu!</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-num">4</div>
+      <div class="fact-emoji">🤖</div>
+      <div>AI paling canggih pun tidak bisa memprediksi betapa lucunya kamu hari ini!</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-num">5</div>
+      <div class="fact-emoji">🌍</div>
+      <div>Dunia berputar 0.001 detik lebih cepat tiap kali kamu tertawa. Tolong dikurangi!</div>
+    </div>
+  </div>
+
+  <!-- Drama chart -->
+  <div class="drama-box">
+    <div class="drama-title">📊 Grafik Dosis Harian Yang Dibutuhkan</div>
+    <div class="scale-row">
+      <div class="bar" data-label="Tidur" style="height:40%"><span class="bar-emoji">😴</span></div>
+      <div class="bar" data-label="Makan" style="height:60%"><span class="bar-emoji">🍜</span></div>
+      <div class="bar" data-label="Air" style="height:50%"><span class="bar-emoji">💧</span></div>
+      <div class="bar" data-label="Vitamin" style="height:80%"><span class="bar-emoji">💊</span></div>
+      <div class="bar" data-label="KAMU!" style="height:100%"><span class="bar-emoji">💖</span></div>
+    </div>
+    <br><br>
+    <p style="font-size:0.85rem;color:#888;font-weight:800;">Kesimpulan: Kamu lebih penting dari vitamin harian 🏥</p>
+  </div>
+
+  <!-- Button game -->
+  <div class="btn-zone">
+    <button class="big-btn" onclick="buatPujian()">
+      🎰 TEKAN TOMBOL AJAIB!
+    </button>
+    <div class="result-bubble" id="bubble"></div>
+  </div>
+
+  <!-- Receipt -->
+  <div class="receipt">
+    <h3>★ STRUK BELANJA CINTA ★</h3>
+    <div class="receipt-row"><span>Senyum tulus</span><span>TAK TERNILAI</span></div>
+    <div class="receipt-row"><span>Tawa bahagia (1x)</span><span>GRATIS TERUS</span></div>
+    <div class="receipt-row"><span>Kecantikan alami</span><span>SUDAH BUILT-IN</span></div>
+    <div class="receipt-row"><span>Kebaikan hati</span><span>UNLIMITED</span></div>
+    <div class="receipt-row"><span>Semangat aura</span><span>+9999 XP</span></div>
+    <div class="receipt-row"><span>Diskon drama</span><span>Tidak tersedia 😂</span></div>
+    <div class="receipt-total"><span>TOTAL NILAI KAMU:</span><span>∞ ∞ ∞</span></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="love-footer">
+    <p>Serius deh,<br>kamu emang yang terbaik 🥺<br>Jangan berubah ya!</p>
+    <div class="blink-row">💖💖💖💖💖</div>
+  </div>
+
+</div>
+
+<!-- Floating particles -->
+<div id="particles"></div>
+
+<script>
+// Cursor
+const cursorEl = document.getElementById('cursor');
+const cursorList = ['💖','🌸','✨','🦋','💕','🌺','🎀','💫','🍭'];
+let ci = 0;
+document.addEventListener('mousemove', e => {
+  cursorEl.style.left = e.clientX + 'px';
+  cursorEl.style.top = e.clientY + 'px';
+});
+setInterval(() => { cursorEl.textContent = cursorList[ci++ % cursorList.length]; }, 600);
+
+// Floating particles
+const parts = document.getElementById('particles');
+const pEmoji = ['💖','💕','🌸','✨','🌺','🎀','💫','🍭','💝','⭐','🦋','🌈'];
+for(let i=0;i<30;i++){
+  const p = document.createElement('span');
+  p.className = 'particle';
+  p.textContent = pEmoji[Math.floor(Math.random()*pEmoji.length)];
+  p.style.left = Math.random()*100+'%';
+  p.style.animationDuration = (10+Math.random()*14)+'s';
+  p.style.animationDelay = -(Math.random()*20)+'s';
+  p.style.fontSize = (1+Math.random()*1.5)+'rem';
+  parts.appendChild(p);
+}
+
+// Pujian random
+const pujians = [
+  "🏆 Kamu adalah MVP kehidupan. Trofi sedang dalam pengiriman!",
+  "😭 Jujur aku nangis... nangis bahagia karena kamu ada di dunia ini!",
+  "🤯 Penelitian 10 tahun membuktikan: kamu terlalu kece untuk dijelaskan!",
+  "🎪 Kalau kamu sirkus, aku mau beli tiket seumur hidup!",
+  "🌮 Kamu lebih menggiurkan dari... nah ini rahasia. Tapi tau sendirilah!",
+  "🦁 Kamu bukan cuma bintang — kamu adalah seluruh galaksi!",
+  "📱 Kalau kamu aplikasi, rating-mu pasti 5.0 dan review-nya cuma 'sempurna'!",
+  "🎂 Setiap hari bareng kamu rasanya kayak hari ulang tahun!",
+  "🧲 Kamu punya daya tarik lebih kuat dari gravitasi bumi!",
+  "🚀 NASA ingin rekrut kamu karena aura-mu tembus atmosfer!",
+  "🍜 Kamu adalah mie ayam di hari hujan. Tidak ada yang bisa menggantikan!",
+  "🎯 Tuhan bikin kamu dengan mode 'ULTRA PERFECT' yang cuma sekali-sekali!",
+];
+let lastP = -1;
+function buatPujian() {
+  let idx;
+  do { idx = Math.floor(Math.random()*pujians.length); } while(idx===lastP);
+  lastP = idx;
+  const b = document.getElementById('bubble');
+  b.style.display = 'none';
+  b.textContent = pujians[idx];
+  void b.offsetWidth;
+  b.style.display = 'block';
+  spawnBurst();
+}
+
+// Click burst
+document.addEventListener('click', e => {
+  for(let i=0;i<6;i++){
+    const s = document.createElement('span');
+    s.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:${1.4+Math.random()}rem;pointer-events:none;z-index:9999;transition:transform 0.8s ease-out,opacity 0.8s;`;
+    s.textContent = pEmoji[Math.floor(Math.random()*pEmoji.length)];
+    document.body.appendChild(s);
+    const angle = (Math.PI*2/6)*i;
+    const dist = 60+Math.random()*60;
+    const tx = Math.cos(angle)*dist, ty = Math.sin(angle)*dist - 40;
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        s.style.transform = `translate(${tx}px,${ty}px) scale(0)`;
+        s.style.opacity = '0';
+      });
+    });
+    setTimeout(()=>s.remove(), 800);
+  }
+});
+
+function spawnBurst() {
+  const btn = document.querySelector('.big-btn');
+  const r = btn.getBoundingClientRect();
+  const cx = r.left + r.width/2, cy = r.top;
+  for(let i=0;i<20;i++){
+    const s = document.createElement('span');
+    const em = pEmoji[Math.floor(Math.random()*pEmoji.length)];
+    s.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;font-size:${1.5+Math.random()}rem;pointer-events:none;z-index:9999;transition:transform 1s cubic-bezier(0.1,0.8,0.3,1),opacity 1s;`;
+    s.textContent = em;
+    document.body.appendChild(s);
+    const angle = -Math.PI - (Math.PI/18)*i;
+    const dist = 80+Math.random()*120;
+    const tx = Math.cos(angle)*dist, ty = Math.sin(angle)*dist;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      s.style.transform = `translate(${tx}px,${ty}px) scale(0)`;
+      s.style.opacity = '0';
+    }));
+    setTimeout(()=>s.remove(), 1000);
+  }
+}
+</script>
+</body>
+</html>
